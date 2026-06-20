@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Showroom</title>
+    <style>
+      .car-btn {
+  background: rgba(0,0,0,0.85);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 12px;
+  padding: 10px 20px;
+  color: #aaa;
+  font-family: sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.car-btn:hover {
+  border-color: white;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.car-btn.active {
+  border-color: white;
+  color: white;
+  background: rgba(255,255,255,0.1);
+}
+
+.car-btn-icon {
+  font-size: 20px;
+}
+
+.car-btn-name {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+      .price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #aaa;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.price-row span:last-child {
+  color: white;
+  font-weight: 600;
+}
+
+#order-btn:hover {
+  background: #e0e0e0;
+  transform: scale(1.02);
+}
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { background: #111; overflow: hidden; }
+
+      .color-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 3px solid rgba(255,255,255,0.2);
+        cursor: pointer;
+        transition: transform 0.2s, border 0.2s;
+      }
+      .color-btn:hover {
+        transform: scale(1.2);
+        border: 3px solid white;
+      }
+      .color-btn.active {
+        transform: scale(1.2);
+        border: 3px solid white;
+      }
+      .panel-label {
+  color: #aaa;
+  font-size: 11px;
+  font-family: sans-serif;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.wheel-btn {
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-family: sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.wheel-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: white;
+}
+
+.wheel-btn.active {
+  background: rgba(255,255,255,0.2);
+  border-color: white;
+  color: white;
+}
+
+.light-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: transform 0.2s, border 0.2s;
+}
+
+.light-btn:hover, .light-btn.active {
+  transform: scale(1.2);
+  border: 3px solid white;
+}
+    </style>
+  </head>
+  <body>
+    <!-- Car Selector (Top Center) -->
+<div id="car-selector" style="
+  position: fixed;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+">
+
+  <button class="car-btn active" data-car="car" 
+    data-name="Tesla Roadster" data-price="74990">
+    <span class="car-btn-icon">⚡</span>
+    <span class="car-btn-name">Tesla Roadster</span>
+  </button>
+
+  <button class="car-btn" data-car="porsche" 
+    data-name="Porsche GT3 RS" data-price="223800">
+    <span class="car-btn-icon">🏎️</span>
+    <span class="car-btn-name">Porsche GT3 RS</span>
+  </button>
+
+  <button class="car-btn" data-car="bmw" 
+    data-name="BMW Z8" data-price="128000">
+    <span class="car-btn-icon">🚗</span>
+    <span class="car-btn-name">BMW Z8</span>
+  </button>
+
+</div>
+
+    <!-- Loading -->
+    <div id="loading" style="
+      position: fixed; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: white; font-size: 24px;
+      font-family: sans-serif; z-index: 10;
+    "> Loading Car...</div>
+
+    <!-- Paint Panel -->
+    <div id="configurator" style="
+      position: fixed; bottom: 30px; left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,0.8);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 20px 30px;
+      z-index: 100; text-align: center;
+      backdrop-filter: blur(10px);
+    ">
+      <p style="color:#aaa; font-size:12px; font-family:sans-serif;
+         margin-bottom:12px; letter-spacing:2px;">
+        PAINT COLOR
+      </p>
+      <div id="color-buttons" style="display:flex; gap:12px;">
+        <button class="color-btn active" data-color="#ffffff" style="background:#ffffff;"></button>
+        <button class="color-btn" data-color="#1a1a1a" style="background:#1a1a1a;"></button>
+        <button class="color-btn" data-color="#c0392b" style="background:#c0392b;"></button>
+        <button class="color-btn" data-color="#1a3a5c" style="background:#1a3a5c;"></button>
+        <button class="color-btn" data-color="#5b5ea6" style="background:#5b5ea6;"></button>
+        <button class="color-btn" data-color="#2ecc71" style="background:#2ecc71;"></button>
+      </div>
+    </div>
+    <!-- Price Panel (Top Right) -->
+<div id="price-panel" style="
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  background: rgba(0,0,0,0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 24px 28px;
+  z-index: 100;
+  font-family: sans-serif;
+  backdrop-filter: blur(10px);
+  min-width: 260px;
+">
+  <!-- Car Title -->
+  <div id="car-brand" style="color:#aaa; font-size:11px; 
+  letter-spacing:3px; margin-bottom:4px;">TESLA</div>
+<div id="car-model-name" style="color:white; font-size:20px; 
+  font-weight:700; margin-bottom:20px;">Roadster 2020</div>
+
+  <!-- Price Breakdown -->
+  <div style="border-top:1px solid rgba(255,255,255,0.1); 
+    padding-top:16px;">
+
+    <div class="price-row">
+      <span>Base Price</span>
+      <span>$74,990</span>
+    </div>
+
+    <div class="price-row" id="paint-price-row">
+      <span id="paint-price-label">Paint (Pearl White)</span>
+      <span id="paint-price-value">Included</span>
+    </div>
+
+    <div class="price-row" id="wheel-price-row">
+      <span id="wheel-price-label">Wheels (Standard)</span>
+      <span id="wheel-price-value">Included</span>
+    </div>
+
+    <div class="price-row" id="light-price-row">
+      <span id="light-price-label">Interior (White)</span>
+      <span id="light-price-value">Included</span>
+    </div>
+
+  </div>
+
+  <!-- Total -->
+  <div style="
+    border-top: 1px solid rgba(255,255,255,0.2);
+    margin-top: 16px;
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  ">
+    <span style="color:#aaa; font-size:13px;">TOTAL</span>
+    <span id="total-price" style="
+      color: white;
+      font-size: 26px;
+      font-weight: 800;
+    ">$74,990</span>
+  </div>
+
+  <!-- Order Button -->
+  <button id="order-btn" style="
+    width: 100%;
+    margin-top: 16px;
+    padding: 12px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  ">ORDER NOW</button>
+
+</div>
+    <!-- Full Configurator Panel -->
+<div id="configurator" style="
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.85);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 24px 36px;
+  z-index: 100;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+">
+
+  <!-- PAINT -->
+  <div>
+    <p class="panel-label"> PAINT</p>
+    <div style="display:flex; gap:10px;">
+      <button class="color-btn active" data-color="#ffffff" style="background:#ffffff;"></button>
+      <button class="color-btn" data-color="#1a1a1a" style="background:#1a1a1a;"></button>
+      <button class="color-btn" data-color="#c0392b" style="background:#c0392b;"></button>
+      <button class="color-btn" data-color="#1a3a5c" style="background:#1a3a5c;"></button>
+      <button class="color-btn" data-color="#5b5ea6" style="background:#5b5ea6;"></button>
+      <button class="color-btn" data-color="#2ecc71" style="background:#2ecc71;"></button>
+    </div>
+  </div>
+
+  <!-- WHEELS -->
+  <div>
+    <p class="panel-label"> WHEELS</p>
+    <div style="display:flex; gap:10px; flex-direction:column; align-items:start;">
+      <button class="wheel-btn active" data-wheel="standard">Standard Silver</button>
+      <button class="wheel-btn" data-wheel="sport">Sport Black</button>
+      <button class="wheel-btn" data-wheel="chrome">Chrome</button>
+      <button class="wheel-btn" data-wheel="gold">Gold Edition</button>
+    </div>
+  </div>
+
+  <!-- INTERIOR LIGHT -->
+  <div>
+    <p class="panel-label"> INTERIOR</p>
+    <div style="display:flex; gap:10px;">
+      <button class="light-btn active" data-light="white" 
+        style="background:#ffffff;"></button>
+      <button class="light-btn" data-light="blue"   
+        style="background:#4488ff;"></button>
+      <button class="light-btn" data-light="red"    
+        style="background:#ff2222;"></button>
+      <button class="light-btn" data-light="purple" 
+        style="background:#aa44ff;"></button>
+      <button class="light-btn" data-light="green"  
+        style="background:#22ff88;"></button>
+    </div>
+  </div>
+
+</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
