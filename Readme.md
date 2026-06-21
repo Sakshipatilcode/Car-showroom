@@ -1,4 +1,4 @@
-#  Virtual 3D EV Showroom & Configurator
+#  Virtual 3D Car Showroom & Configurator
 
 A fully interactive 3D car showroom built with **Three.js** where users can 
 configure their dream electric vehicle in real time.
@@ -33,7 +33,7 @@ configure their dream electric vehicle in real time.
 
 ```bash
 # Clone the repo
-git clone https://github.com/YOURUSERNAME/Car-showroom.git
+git clone https://github.com/Sakshipatilcode/Car-showroom.git
 
 # Go into the folder
 cd Car-showroom
